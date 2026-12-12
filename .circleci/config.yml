@@ -99,20 +99,6 @@ jobs:
           folder: gh-pages/
           git_commit_author_email: "no-reply@timo-reymann.de"
           git_commit_author_name: "CircleCI"
-  pip-publish:
-    executor: python-linux
-    steps:
-      - checkout
-      - python/install-packages:
-          pkg-manager: poetry
-          args: --all-extras
-      - run:
-          name: Publish package
-          command: |
-            poetry publish \
-              --build \
-              --username "$TWINE_USERNAME" \
-              --password "$TWINE_PASSWORD"
   upload-schema:
     executor: schema-nest-cli
     steps:
@@ -145,13 +131,6 @@ workflows:
           requires:
             - unit-test
       - unit-test
-      - pip-publish:
-          name: publish-pypi
-          filters:
-            branches:
-              ignore: /.*/
-            tags:
-              only: /.*/
       - upload-schema:
           filters:
             branches:

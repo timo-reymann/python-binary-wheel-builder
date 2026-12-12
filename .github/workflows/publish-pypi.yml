@@ -1,9 +1,11 @@
 name: Publish to PyPI
 
+# Triggered by the GitHub release semantic-release creates. A tag push trigger
+# would never fire, because the tagged release commit contains [skip ci].
 on:
-  push:
-    tags:
-      - "*"
+  release:
+    types:
+      - published
 
 permissions:
   contents: read

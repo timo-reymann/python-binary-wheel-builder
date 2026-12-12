@@ -1,3 +1,9 @@
+## [3.16.0](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.15.1...3.16.0) (2026-12-12)
+
+### Features
+
+* **ci:** publish to PyPI via GitHub Actions trusted publishing ([#223](https://github.com/timo-reymann/python-binary-wheel-builder/issues/223)) ([a6f5cf8](https://github.com/timo-reymann/python-binary-wheel-builder/commit/a6f5cf87438d76ae1aa14a2f1f9977ea7c9b6ae1))
+
 ## [3.15.1](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.15.0...3.15.1) (2026-10-07)
 
 ### Bug Fixes

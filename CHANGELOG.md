@@ -1,3 +1,10 @@
+## [3.16.1](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.16.0...3.16.1) (2026-12-12)
+
+### Bug Fixes
+
+* **ci:** allow manual PyPI publish via workflow_dispatch ([170c161](https://github.com/timo-reymann/python-binary-wheel-builder/commit/170c161ae0d9ef07ed59b3e0416904f380e30da4))
+* **ci:** trigger PyPI publish on release instead of tag push ([01645cc](https://github.com/timo-reymann/python-binary-wheel-builder/commit/01645cc73c0c5e6861462e3725221d81ff9f8f6e))
+
 ## [3.16.0](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.15.1...3.16.0) (2026-12-12)
 
 ### Features

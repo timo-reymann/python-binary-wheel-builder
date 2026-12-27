@@ -2,6 +2,7 @@
 Sources for GitLab
 """
 from binary_wheel_builder import WheelFileEntry, WheelPlatformIdentifier, WheelSource
+from binary_wheel_builder.api.wheel_sources.checksum import parse_checksum, verify_checksum
 from binary_wheel_builder.api.wheel_sources.exceptions import SourceFileRequestFailed
 
 
@@ -17,7 +18,8 @@ class GitlabGenericPackageRegistrySource(WheelSource):
             version: str,
             package_name: str,
             gitlab_base_url: str = "https://gitlab.com",
-            token: str | None = None
+            token: str | None = None,
+            checksum: str | None = None
     ):
         """
         :param asset_name_mapping: Mapping of the wheel platform to the artifact name from the Gitlab Registry
@@ -27,6 +29,9 @@ class GitlabGenericPackageRegistrySource(WheelSource):
         :param package_name: Name of the package
         :param gitlab_base_url: Base URL including protocol, defaults to https://gitlab.com
         :param token: Optional token if you want to access a private package regsitry
+        :param checksum: Optional expected checksum of the fetched binary, e.g. ``sha256:<hex digest>``.
+                         A bare hex digest is treated as sha256. When provided, the fetched content is
+                         verified after the download and the build fails on mismatch.
         """
         self.artifact_name_mapping = asset_name_mapping
         self.binary_path = binary_path
@@ -41,6 +46,10 @@ class GitlabGenericPackageRegistrySource(WheelSource):
         self.package_name = package_name
         self.gitlab_base_url = gitlab_base_url
         self.token = token
+        self.checksum = checksum
+
+        if checksum is not None:
+            parse_checksum(checksum)
 
     def generate_fileset(self, wheel_platform: WheelPlatformIdentifier) -> list[WheelFileEntry]:
         from urllib.request import Request, urlopen
@@ -61,6 +70,9 @@ class GitlabGenericPackageRegistrySource(WheelSource):
                 file_content = response.read()
         except HTTPError as e:
             raise SourceFileRequestFailed("Failed to fetch file: " + str(e)) from e
+
+        if self.checksum is not None:
+            verify_checksum(file_content, self.checksum)
 
         return [
             WheelFileEntry(

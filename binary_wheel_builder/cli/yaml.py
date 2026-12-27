@@ -45,11 +45,18 @@ def _construct_wheel_source(loader: yaml.SafeLoader, node: yaml.nodes.MappingNod
     try:
         module = importlib.import_module(module_name)
         source_impl = getattr(module, class_name)
-    except:
+    except Exception as e:
         raise yaml.constructor.ConstructorError(None, None,
-                                                "Wheel source implementation for tag %r could not be instantiated" % node.tag,
+                                                "Wheel source implementation for tag %r could not be instantiated: %s"
+                                                % (node.tag, e),
                                                 node.start_mark)
-    return source_impl(**kwargs)
+    try:
+        return source_impl(**kwargs)
+    except Exception as e:
+        raise yaml.constructor.ConstructorError(None, None,
+                                                "Wheel source %r could not be instantiated with arguments of tag %r: %s"
+                                                % (implementation_class, node.tag, e),
+                                                node.start_mark)
 
 
 def _construct_wheel_platform_identifier(loader: yaml.SafeLoader,

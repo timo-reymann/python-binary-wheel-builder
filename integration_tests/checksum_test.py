@@ -40,14 +40,14 @@ class ChecksumTest(unittest.TestCase):
         )
 
     def test_checksum_mismatch_aborts_build(self):
+        wheel = self._wheel(StaticLocalWheelSource(
+            self._dummy_file(),
+            checksum="sha256:" + "0" * 64,
+        ))
+        target = Path(tempfile.mktemp())
+
         with self.assertRaises(WheelBuildException):
-            list(build_wheel(
-                self._wheel(StaticLocalWheelSource(
-                    self._dummy_file(),
-                    checksum="sha256:" + "0" * 64,
-                )),
-                Path(tempfile.mktemp())
-            ))
+            list(build_wheel(wheel, target))
 
     def test_matching_checksum_builds_wheel(self):
         dummy = self._dummy_file()

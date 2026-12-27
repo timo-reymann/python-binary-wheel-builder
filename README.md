@@ -30,7 +30,7 @@ binary-wheel-builder
 
 ## Requirements
 
-- Python 3.8+ for host running wheel build
+- Python 3.10+ for host running wheel build
 - For target host every 3.x should work
 
 ## Installation
@@ -235,7 +235,7 @@ To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
 
 ### Requirements
 
-- Python 3.8+
+- Python 3.10+
 - Poetry
 
 ### Test

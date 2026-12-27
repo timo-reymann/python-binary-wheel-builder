@@ -18,3 +18,13 @@ class UnsupportedWheelPlatformException(WheelSourceException):
 class SourceFileRequestFailed(WheelSourceException):
     """Is raised when loading the source for the wheel is failing"""
     pass
+
+
+class ChecksumMismatchException(WheelSourceException):
+    """Is raised when the content of a source does not match the expected checksum"""
+    pass
+
+
+class UnsupportedChecksumAlgorithmException(WheelSourceException):
+    """Is raised when a checksum uses an algorithm that is not supported"""
+    pass

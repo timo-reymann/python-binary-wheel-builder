@@ -10,6 +10,7 @@ from binary_wheel_builder.api.meta import (
     WheelPlatformIdentifier,
     WheelSource,
 )
+from binary_wheel_builder.api.wheel_sources.checksum import parse_checksum, verify_checksum
 from binary_wheel_builder.api.wheel_sources.exceptions import (
     SourceFileRequestFailed,
     UnsupportedWheelPlatformException,
@@ -29,6 +30,7 @@ class GithubReleaseBinarySource(WheelSource):
         binary_path: str,
         tag_prefix: str = "v",
         token: str | None = None,
+        checksum: str | None = None,
     ):
         """
         :param project_slug: Full name of the project e.g. user/project or org/project
@@ -37,6 +39,9 @@ class GithubReleaseBinarySource(WheelSource):
         :param binary_path: Path to the binary file in the generated wheel
         :param tag_prefix: Prefix for release tag which will be prepended to version for the version
         :param token: Optional token in case you want to access a private repository
+        :param checksum: Optional expected checksum of the fetched binary, e.g. ``sha256:<hex digest>``.
+                         A bare hex digest is treated as sha256. When provided, the fetched content is
+                         verified after the download and the build fails on mismatch.
         """
         self.project_slug = project_slug
         self.version = version
@@ -44,6 +49,10 @@ class GithubReleaseBinarySource(WheelSource):
         self.binary_path = binary_path
         self.tag_prefix = tag_prefix
         self.token = token
+        self.checksum = checksum
+
+        if checksum is not None:
+            parse_checksum(checksum)
 
     def generate_fileset(
         self, wheel_platform: WheelPlatformIdentifier
@@ -68,6 +77,9 @@ class GithubReleaseBinarySource(WheelSource):
                 file_content = response.read()
         except HTTPError as e:
             raise SourceFileRequestFailed("Failed to fetch file: " + str(e)) from e
+
+        if self.checksum is not None:
+            verify_checksum(file_content, self.checksum)
 
         return [
             WheelFileEntry(

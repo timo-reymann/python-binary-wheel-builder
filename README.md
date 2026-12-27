@@ -22,6 +22,7 @@ binary-wheel-builder
 ## Features
 
 - deterministic wheel file output
+- Optional checksum verification of fetched binaries (`sha256`, opt-in per source)
 - Use with Python Code or as CLI
 - [Prebuilt data sources](https://timo-reymann.github.io/python-binary-wheel-builder/api.wheel_sources.html) for your binaries
 - Ready to release and ship your binaries
@@ -87,6 +88,8 @@ pipx install binary_wheel_builder[cli]
        !WellknownPlatform MAC_INTEL: "mycli-darwin-amd64"
        !WellknownPlatform LINUX_GENERIC_x86_64: "my-cli-linux-amd64"
        !WellKnownPlatform LINUX_GENERIC_aarch64: "my-cli-linux-arm"
+     # Optional: verify the fetched binary, see "Checksum verification" below
+     # checksum: "sha256:<hex digest>"
      # Supported platforms by the wheel
      platforms:
        - !WellknownPlatform MAC_INTEL
@@ -173,6 +176,39 @@ Upload your wheel files using [twine](https://twine.readthedocs.io/en/stable/):
 ```sh
 twine upload -r pypi dist/*
 ```
+
+### Checksum verification of fetched binaries
+
+Every wheel source accepts an optional `checksum` field. When set, the binary
+is verified against the expected checksum right after it is fetched (downloaded
+or read from disk) and the build aborts with a clear error on mismatch:
+
+```yaml
+source: !WheelSource
+  implementation: binary_wheel_builder.api.wheel_sources.GithubReleaseBinarySource
+  project_slug: my-org/my-cli
+  version: "0.0.1"
+  binary_path: my_cli/my-cli-bin
+  # expected checksum of the fetched binary
+  checksum: "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  # ...
+```
+
+Or in Python code:
+
+```python
+StaticLocalWheelSource(Path("my-cli"), checksum="sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08")
+```
+
+Rules:
+
+- The checksum is opt-in: without the field, sources behave exactly as before.
+- Supported algorithms: `sha256` (minimum). Format is `sha256:<hex digest>`;
+  a bare hex digest is treated as `sha256`.
+- The expected digest is validated when the wheel spec is loaded, so invalid
+  algorithms or malformed digests fail early with a clear error.
+- A mismatch raises `ChecksumMismatchException` and aborts the wheel build —
+  no wheel is written for the affected platform.
 
 ### Using the generated wheel
 

@@ -96,9 +96,10 @@ def test_tag_wheel_source_unknown():
         !WheelSource
             implementation: unknownImplementation.blub
         ''')
+    message = str(exc.value)
     assert ("Wheel source implementation for tag '!WheelSource' could not be "
-            'instantiated\n'
-            '  in "<file>", line 1, column 9') == str(exc.value)
+            'instantiated') in message
+    assert "No module named 'unknownImplementation'" in message
 
 
 def test_tag_wheel_source_empty():
@@ -109,6 +110,36 @@ def test_tag_wheel_source_empty():
         ''')
     assert ("No wheel source implementation specified in tag '!WheelSource'\n"
             '  in "<file>", line 1, column 9') == str(exc.value)
+
+
+def test_tag_wheel_source_checksum():
+    content = _parse_string('''\
+    !WheelSource
+        implementation: binary_wheel_builder.api.wheel_sources.GithubReleaseBinarySource
+        project_slug: timo-reymann/deterministic-zip
+        version: "2.1.0"
+        tag_prefix: ""
+        binary_path: deterministic_zip/deterministic-zip
+        asset_name_mapping: {}
+        checksum: "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    ''')
+    assert content is not None
+    assert isinstance(content, GithubReleaseBinarySource)
+    assert "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08" == content.checksum
+
+
+def test_tag_wheel_source_checksum_unsupported_algorithm():
+    with pytest.raises(yaml.constructor.ConstructorError) as exc:
+        _parse_string('''\
+        !WheelSource
+            implementation: binary_wheel_builder.api.wheel_sources.GithubReleaseBinarySource
+            project_slug: timo-reymann/deterministic-zip
+            version: "2.1.0"
+            binary_path: deterministic_zip/deterministic-zip
+            asset_name_mapping: {}
+            checksum: "md5:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        ''')
+    assert "Unsupported checksum algorithm 'md5'" in str(exc.value)
 
 
 def test_tag_env_var_exists(monkeypatch):

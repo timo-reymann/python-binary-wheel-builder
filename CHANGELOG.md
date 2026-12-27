@@ -1,3 +1,9 @@
+## [3.16.2](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.16.1...3.16.2) (2026-12-27)
+
+### Bug Fixes
+
+* **docs:** correct supported Python floor claim from 3.8 to 3.10 ([#231](https://github.com/timo-reymann/python-binary-wheel-builder/issues/231)) ([a9a9c99](https://github.com/timo-reymann/python-binary-wheel-builder/commit/a9a9c99d6b254500c5f1e8679a2d2ddd9f2356f0))
+
 ## [3.16.1](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.16.0...3.16.1) (2026-12-12)
 
 ### Bug Fixes

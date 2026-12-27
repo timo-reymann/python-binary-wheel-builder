@@ -1,3 +1,9 @@
+## [3.17.0](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.16.2...3.17.0) (2026-12-27)
+
+### Features
+
+* **sources:** opt-in checksum verification of fetched binaries ([#232](https://github.com/timo-reymann/python-binary-wheel-builder/issues/232)) ([35bf800](https://github.com/timo-reymann/python-binary-wheel-builder/commit/35bf8006e291a22560beb669a34aa7b50038baf4))
+
 ## [3.16.2](https://github.com/timo-reymann/python-binary-wheel-builder/compare/3.16.1...3.16.2) (2026-12-27)
 
 ### Bug Fixes

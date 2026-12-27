@@ -179,6 +179,16 @@
         
 
         
+            <div class="itemName"><code><a href="#checksum" class="internal-link" title="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.checksum">checksum</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#gitlab_base_url" class="internal-link" title="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.gitlab_base_url">gitlab<wbr></wbr>_base<wbr></wbr>_url</a></code>
             </div>
         
@@ -310,7 +320,7 @@
         </div>
 
         <div id="splitTables">
-          <table class="children sortable" id="id17">
+          <table class="children sortable" id="id19">
   
   
   <tr class="method">
@@ -332,6 +342,11 @@
     
     <td>Instance Variable</td>
     <td><code><a href="#binary_path" class="internal-link" title="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.binary_path">binary<wbr></wbr>_path</a></code></td>
+    <td><span class="undocumented">Undocumented</span></td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#checksum" class="internal-link" title="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.checksum">checksum</a></code></td>
     <td><span class="undocumented">Undocumented</span></td>
   </tr><tr class="instancevariable">
     
@@ -378,7 +393,7 @@
   <div class="functionHeader">
     
     
-    <span class="py-keyword">def</span> <span class="py-defname">__init__</span><span class="function-signature">(self, asset_name_mapping: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" class="intersphinx-link">dict</a>[<wbr></wbr>WheelPlatformIdentifier, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code>, binary_path: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, project: <code><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a> | <a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, version: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, package_name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, gitlab_base_url: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code> = <span class="rst-variable-quote">'</span><span class="rst-variable-string">https://gitlab.com</span><span class="rst-variable-quote">'</span>, token: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code> = <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a>)</span>:
+    <span class="py-keyword">def</span> <span class="py-defname">__init__</span><span class="function-signature">(self, asset_name_mapping: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" class="intersphinx-link">dict</a>[<wbr></wbr>WheelPlatformIdentifier, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code>, binary_path: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, project: <code><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a> | <a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, version: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, package_name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, gitlab_base_url: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code> = <span class="rst-variable-quote">'</span><span class="rst-variable-string">https://gitlab.com</span><span class="rst-variable-quote">'</span>, token: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code> = <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a>, checksum: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code> = <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a>)</span>:
     
     <a class="headerLink" href="#__init__" title="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.__init__">
       
@@ -388,7 +403,9 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">asset<wbr></wbr>_name<wbr></wbr>_mapping:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" class="intersphinx-link">dict</a>[<wbr></wbr>WheelPlatformIdentifier, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code></td><td class="fieldArgDesc">Mapping of the wheel platform to the artifact name from the Gitlab Registry</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">binary<wbr></wbr>_path:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Path to the binary in the target generated wheel</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">project:</span><code><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a> | <a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Project name or ID</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">version:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Version of the package</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">package<wbr></wbr>_name:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Name of the package</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">gitlab<wbr></wbr>_base<wbr></wbr>_url:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Base URL including protocol, defaults to <a class="rst-external rst-reference" href="https://gitlab.com" target="_top">https://gitlab.com</a></td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">token:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></td><td class="fieldArgDesc">Optional token if you want to access a private package regsitry</td></tr></table></div>
+    <div><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">asset<wbr></wbr>_name<wbr></wbr>_mapping:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" class="intersphinx-link">dict</a>[<wbr></wbr>WheelPlatformIdentifier, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code></td><td class="fieldArgDesc">Mapping of the wheel platform to the artifact name from the Gitlab Registry</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">binary<wbr></wbr>_path:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Path to the binary in the target generated wheel</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">project:</span><code><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a> | <a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Project name or ID</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">version:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Version of the package</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">package<wbr></wbr>_name:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Name of the package</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">gitlab<wbr></wbr>_base<wbr></wbr>_url:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></td><td class="fieldArgDesc">Base URL including protocol, defaults to <a class="rst-external rst-reference" href="https://gitlab.com" target="_top">https://gitlab.com</a></td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">token:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></td><td class="fieldArgDesc">Optional token if you want to access a private package regsitry</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">checksum:</span><code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></td><td class="fieldArgDesc">Optional expected checksum of the fetched binary, e.g. <tt class="rst-docutils rst-literal"><span class="pre">sha256:&lt;hex</span> digest&gt;</tt>.
+A bare hex digest is treated as sha256. When provided, the fetched content is
+verified after the download and the build fails on mismatch.</td></tr></table></div>
   </div>
 </div><div class="basemethod">
   
@@ -452,6 +469,30 @@
     <span class="py-defname">binary_path</span> =
     
     <a class="headerLink" href="#binary_path" title="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.binary_path">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.checksum">
+    
+  </a>
+  <a name="checksum">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">checksum</span> =
+    
+    <a class="headerLink" href="#checksum" title="api.wheel_sources.gitlab_package_registry.GitlabGenericPackageRegistrySource.checksum">
       
       
       ¶
@@ -594,7 +635,7 @@
   <div class="container-fluid">
     <a href="index.html">API Documentation</a> for <a href="https://github.com/timo-reymann/python-binary-wheel-builder" class="projecthome">binary_wheel_builder</a>,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    24.11.2 at 2026-12-27 13:28:43.
+    24.11.2 at 2026-12-27 14:50:48.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 

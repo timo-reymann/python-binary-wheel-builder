@@ -30,7 +30,7 @@ binary-wheel-builder
 
 ## Requirements
 
-- Python 3.10+ for host running wheel build (matching the `> 3.9` constraint in `pyproject.toml`; CI runs the tests on Python 3.12)
+- Python 3.10+ for host running wheel build
 - For target host every 3.x should work
 
 ## Installation

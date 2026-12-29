@@ -1,5 +1,6 @@
 binary-wheel-builder
 ===
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![PyPI version](https://badge.fury.io/py/binary_wheel_builder.svg)](https://pypi.org/project/binary_wheel_builder)
 [![PyPI - Downloads](https://img.shields.io/pypi/dm/binary-wheel-builder)](https://pypi.org/project/binary_wheel_builder)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/python-binary-wheel-builder)](https://github.com/timo-reymann/binary-wheel-builder/blob/main/LICENSE)
@@ -19,22 +20,22 @@ binary-wheel-builder
     Build deterministic python wheels to distribute CLI tools (third party or your own with python and make them easily usable using python code.
 </p>
 
-## Features
+## Background
 
-- deterministic wheel file output
-- Optional checksum verification of fetched binaries (`sha256`, opt-in per source)
-- Use with Python Code or as CLI
-- [Prebuilt data sources](https://timo-reymann.github.io/python-binary-wheel-builder/api.wheel_sources.html) for your binaries
-- Ready to release and ship your binaries
-- Wrapper for cli calls inside Python
-- Exposes wheel as module entrypoint (`python -m your_cli`) and adds to path (`your-cli`)
+Sometimes managing CLI dependencies for tooling etc. can become quite a pain.
 
-## Requirements
+Also sometimes there are just so many options to distribute binaries, but Python is preinstalled on almost any nix
+machine.
+This opens great possibilities with using pip(x) to install dependencies or even reuse standalone CLI applications as
+regular dependency in your code.
+
+## Install
+
+### Requirements
 
 - Python 3.10+ for host running wheel build
 - For target host every 3.x should work
 
-## Installation
 
 ### ... with pip
 
@@ -242,30 +243,19 @@ exec.create_subprocess(["--help"], stdout=subprocess.PIPE, stderr=subprocess.PIP
 exec.exec_silently(["--version"])
 ```
 
-## Motivation
+## Features
 
-Sometimes managing CLI dependencies for tooling etc. can become quite a pain.
-
-Also sometimes there are just so many options to distribute binaries, but Python is preinstalled on almost any nix
-machine.
-This opens great possibilities with using pip(x) to install dependencies or even reuse standalone CLI applications as
-regular dependency in your code.
+- deterministic wheel file output
+- Optional checksum verification of fetched binaries (`sha256`, opt-in per source)
+- Use with Python Code or as CLI
+- [Prebuilt data sources](https://timo-reymann.github.io/python-binary-wheel-builder/api.wheel_sources.html) for your binaries
+- Ready to release and ship your binaries
+- Wrapper for cli calls inside Python
+- Exposes wheel as module entrypoint (`python -m your_cli`) and adds to path (`your-cli`)
 
 ## Documentation
 
 - [Library documentation](https://timo-reymann.github.io/python-binary-wheel-builder/)
-
-## Contributing
-
-I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
-
-- Reporting a bug
-- Discussing the current state of the configuration
-- Submitting a fix
-- Proposing new features
-- Becoming a maintainer
-
-To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
 
 ## Development
 
@@ -299,4 +289,17 @@ poetry install
 - Using platform native package management
 - curl'ing dependencies
 
+## Contributing
 
+I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
+
+- Reporting a bug
+- Discussing the current state of the configuration
+- Submitting a fix
+- Proposing new features
+- Becoming a maintainer
+
+To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+
+## License
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.
